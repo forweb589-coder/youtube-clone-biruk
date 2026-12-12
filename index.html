@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111018">
+  <title>PixelTube — Arcade Stream</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+    <a class="brand" href="#home" aria-label="PixelTube home"><span class="brand-mark">▶</span><span>PIXEL<span class="brand-accent">TUBE</span></span><small>ARCADE</small></a>
+    <form class="search-wrap" id="searchForm" role="search">
+      <div class="search-box"><input id="searchInput" type="search" placeholder="Search gaming videos" autocomplete="off" aria-label="Search videos"><button type="button" id="clearSearch" class="clear-search" aria-label="Clear search">×</button></div>
+      <button class="search-button" aria-label="Search">⌕</button>
+      <div class="suggestions" id="suggestions" role="listbox"></div>
+    </form>
+    <div class="top-actions"><button class="upload-button" id="uploadButton">＋ <span>Create</span></button><button class="avatar" aria-label="Your profile">G</button></div>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <nav>
+      <a class="nav-item active" href="#home"><span>⌂</span>Home</a>
+      <a class="nav-item" href="#shorts"><span>▣</span>Short clips</a>
+      <a class="nav-item" href="#subscriptions"><span>▤</span>Subscriptions</a>
+      <div class="nav-divider"></div>
+      <div class="nav-heading">YOUR SPACE</div>
+      <a class="nav-item" href="#history"><span>◷</span>History</a>
+      <a class="nav-item" href="#playlists"><span>☷</span>Playlists</a>
+      <a class="nav-item" href="#liked"><span>♡</span>Liked videos</a>
+      <div class="nav-divider"></div>
+      <div class="nav-heading">TOP GAMES</div>
+      <a class="nav-item game-item" href="#valorant"><i class="game-dot pink"></i>Valorant</a>
+      <a class="nav-item game-item" href="#minecraft"><i class="game-dot green"></i>Minecraft</a>
+      <a class="nav-item game-item" href="#fortnite"><i class="game-dot purple"></i>Fortnite</a>
+      <a class="nav-item game-item" href="#indie"><i class="game-dot yellow"></i>Indie games</a>
+    </nav>
+    <div class="sidebar-note"><span>⚡</span><div><b>Level up your feed</b><small>Pick games you love</small></div></div>
+  </aside>
+
+  <main class="main-content" id="home">
+    <div class="chips" id="categoryChips" aria-label="Video categories"></div>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="live-label"><i></i> LIVE NOW</span>
+        <h1>GAME ON.<br><span>LEVEL UP.</span></h1>
+        <p>Your next favorite stream is one click away.</p>
+        <button id="liveButton" class="hero-button">Explore live streams <span>→</span></button>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-console">🎮</div>
+        <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span>
+        <span class="hero-caption">PRESS START</span>
+      </div>
+      <div class="hero-index"><b>01</b><span></span>03</div>
+    </section>
+
+    <section class="section-heading">
+      <div><span class="eyebrow">YOUR DAILY DROP</span><h2 id="feedTitle">Recommended for you <span class="heading-spark">✦</span></h2></div>
+      <button class="sort-button" id="sortButton">⌄ <span>Popular</span></button>
+    </section>
+    <div class="result-note" id="resultNote" aria-live="polite"></div>
+    <section class="video-grid" id="videoGrid" aria-label="Videos"></section>
+    <div class="empty-state" id="emptyState" hidden>
+      <div>⌕</div><h2>No videos found</h2><p>Try a different title, game, or creator.</p>
+      <button id="resetSearch">Clear search</button>
+    </div>
+    <footer>PIXELTUBE ARCADE <span>•</span> A video platform project made for play.</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="videoModal" hidden>
+    <section class="video-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close video">×</button>
+      <div class="player-frame" id="playerFrame"></div>
+      <div class="modal-info">
+        <span class="live-label"><i></i> NOW PLAYING</span>
+        <h2 id="modalTitle"></h2><p id="modalMeta"></p>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
